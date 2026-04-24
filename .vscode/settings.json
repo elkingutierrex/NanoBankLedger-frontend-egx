@@ -1,0 +1,9 @@
+{
+  "google.gemini.enable": true,
+  "cloudcode.duetAI.enable": true,
+  "github.copilot.enable": {
+    "*": false
+  },
+  "gemini.defaultModel": "gemini-1.5-pro",
+  "editor.inlineSuggest.enabled": true
+}
