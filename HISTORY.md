@@ -13,11 +13,22 @@
     - `ApiAuthService` implementado para integración real.
     - `AuthInterceptor` configurado para JWT e inyectado en `app.config.ts`.
 
+16. **Nueva Arquitectura UI/UX:**
+    - Refactorización de la lista de billeteras al modelo **CSS Grid** (comportamiento responsivo 3 columnas en Desktop a 1 en Mobile).
+    - Agregado soporte **`flex-wrap`** generalizado para evitar desbordamientos de texto.
+    - Corrección nativa de selectores `.mat-mdc-select-panel` garantizando el fondo opaco y los *paddings* de Angular Material.
+17. **Capa Funcional Ampliada:**
+    - Se incorporó la UI de **Registro de Usuario** interactiva en el mismo componente de Login.
+    - Captura centralizada de alertas coherentes desde la capa HTTP hacia `Toast` y `Error`.
+    - Resolución de colisiones por referencias cruzadas del estado local (MockDuplications).
+18. **Flow de Código Moderno:**
+    - Repositorio refactorizado mediante **Gitflow** separando estrictamente todos los `features`.
+    - HTML Migrado exitosamente a la **Directiva Nativa @Control-Flow** (`@if`, `@for`).
+
 ### Contexto Backend
 1. **Seguridad JWT Nativa:** Implementación de `JwtService`, `JwtAuthenticationFilter` y `SecurityConfig` en Spring Boot 3.
-2. **Arquitectura:** Patrones Domain, Application, Presentation respetados.
-3. **Controlador Auth:** `AuthController` y `AuthService` funcionales para procesos de login reales.
-4. **Casos de Pruebas Backend:** Verificados con JUnit 5 y Mockito.
+2. **Servicios Ampliados:** Finalizados los repositorios de Billetera y Transacciones. Incorporado soporte de `initialBalance` y endpoints de `Register`.
+3. **Repositorio Organizado:** Migración completada a **Gitflow** almacenando un historial granular en `develop`.
 
 ---
 
@@ -25,6 +36,6 @@
 
 **Próximos pasos determinantes:**
 
-1. **Resolver el entorno Java:** El equipo presenta un desajuste de `JAVA_HOME`. Una vez configurado, el backend está **listo para correr**.
-2. **El Interruptor de API Real:** Ir a `src/environments/environment.ts` en Angular. Cambiar `mock: false`. La app ya cuenta con todos los servicios `ApiAuthService`, `ApiWalletService` y `ApiTransactionService` configurados para el intercambio real.
-3. **Verificación de Endpoints:** El `AuthController` en el puerto 8080 está listo para recibir el primer login real desde la nueva UI Azure Blur.
+1. **Resolver el entorno Java:** El host presenta un desajuste de `JAVA_HOME`. Las pruebas `mvnw test` se bloquean. Una vez configurado, el backend completo junto a sus Integration Tests estará funcional.
+2. **Rehabilitar Tests Frontend:** Debido a la reciente refactorización profunda (Señales, Control-Flow Nativo y Zoneless Angular 21), la configuración de `Jest` debe actualizarse y recalar porque sufre rupturas de sintaxis/DOM al correr `npx jest`.
+3. **El Interruptor de API Real:** Cuando el Backend levante, ir a `src/environments/environment.ts` en Angular y cambiar `mock: false` para arrancar el entorno Full-Stack.
