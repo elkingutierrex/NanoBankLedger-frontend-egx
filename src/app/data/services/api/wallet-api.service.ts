@@ -1,29 +1,32 @@
 import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
-import { Wallet } from '../../core/models/wallet.model';
-import { WalletRepository } from '../repositories/wallet.repository';
-import { environment } from '../../../environments/environment';
+import { WalletRepository } from '../../repositories/wallet.repository';
+import { Wallet } from '../../../core/models/wallet.model';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
-export class WalletApiService extends WalletRepository {
+export class ApiWalletService implements WalletRepository {
   private apiUrl = `${environment.apiUrl}/wallets`;
 
-  constructor(private http: HttpClient) {
-    super();
+  constructor(private http: HttpClient) { }
+
+  private getHeaders() {
+    const token = localStorage.getItem('token') || 'user-dev-id';
+    return new HttpHeaders().set('X-User-Id', token);
   }
 
   getWallets(): Observable<Wallet[]> {
-    return this.http.get<Wallet[]>(this.apiUrl);
+    return this.http.get<Wallet[]>(this.apiUrl, { headers: this.getHeaders() });
   }
 
-  createWallet(wallet: Partial<Wallet>): Observable<Wallet> {
-    return this.http.post<Wallet>(this.apiUrl, wallet);
+  createWallet(walletInfo: Partial<Wallet>): Observable<Wallet> {
+    return this.http.post<Wallet>(this.apiUrl, walletInfo, { headers: this.getHeaders() });
   }
 
   updateWalletBalance(walletId: string, amount: number): Observable<Wallet> {
-    return this.http.patch<Wallet>(`${this.apiUrl}/${walletId}/balance`, { amount });
+    return this.http.patch<Wallet>(`${this.apiUrl}/${walletId}/balance`, { amount }, { headers: this.getHeaders() });
   }
 }

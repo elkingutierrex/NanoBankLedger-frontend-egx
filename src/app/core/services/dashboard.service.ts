@@ -71,10 +71,10 @@ export class DashboardService {
     }
   }
 
-  async createWallet(name: string, currency: string) {
+  async createWallet(name: string, initialBalance: number) {
     this._isLoading.set(true);
     try {
-      const newWallet = await firstValueFrom(this.walletRepo.createWallet({ name, currency, balance: 0 }));
+      const newWallet = await firstValueFrom(this.walletRepo.createWallet({ name, currency: 'USD', balance: initialBalance }));
       this._wallets.update(wallets => [...wallets, newWallet]);
       this._transactions.update(map => ({ ...map, [newWallet.id]: [] }));
     } finally {

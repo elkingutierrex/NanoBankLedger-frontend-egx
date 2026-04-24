@@ -22,11 +22,23 @@ export class AuthMockService extends AuthRepository {
   login(request: LoginRequest): Observable<AuthResponse> {
     if (request.email === this.validCreds.email && request.password === this.validCreds.password) {
       return of({
-        token: 'mock-jwt-token-abc890',
+        token: 'mock.jwt.token',
         user: this.mockUser
       }).pipe(delay(800));
     }
     return throwError(() => new Error('Credenciales inválidas')).pipe(delay(800));
+  }
+
+  register(request: import('../../../core/models/user.model').RegisterRequest): Observable<AuthResponse> {
+    return of({
+      token: 'mock.jwt.token',
+      user: {
+        id: 'u2',
+        name: request.name,
+        email: request.email,
+        role: 'USER'
+      }
+    }).pipe(delay(800));
   }
 
   logout(): Observable<void> {
@@ -36,7 +48,7 @@ export class AuthMockService extends AuthRepository {
   me(): Observable<AuthResponse> {
     // Simulamos la obtención de perfil
     return of({
-      token: 'mock-jwt-token-abc890',
+      token: 'mock.jwt.token',
       user: this.mockUser
     }).pipe(delay(500));
   }

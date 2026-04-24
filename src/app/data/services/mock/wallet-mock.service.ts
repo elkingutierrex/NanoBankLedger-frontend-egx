@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, delay, of } from 'rxjs';
-import { Wallet } from '../../core/models/wallet.model';
-import { WalletRepository } from '../repositories/wallet.repository';
+import { Wallet } from '../../../core/models/wallet.model';
+import { WalletRepository } from '../../repositories/wallet.repository';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +14,7 @@ export class WalletMockService extends WalletRepository {
   ];
 
   getWallets(): Observable<Wallet[]> {
-    return of(this.wallets).pipe(delay(500));
+    return of(this.wallets.map(w => ({...w}))).pipe(delay(500));
   }
 
   createWallet(wallet: Partial<Wallet>): Observable<Wallet> {
@@ -26,15 +26,14 @@ export class WalletMockService extends WalletRepository {
       createdAt: new Date()
     };
     this.wallets.push(newWallet);
-    return of(newWallet).pipe(delay(500));
+    return of({ ...newWallet }).pipe(delay(500));
   }
 
   updateWalletBalance(walletId: string, amount: number): Observable<Wallet> {
     const w = this.wallets.find(w => w.id === walletId);
     if (!w) throw new Error('Billetera no encontrada');
-    
-    // Aquí implementamos lógica para simular backend (en tests se usa para balance +-)
+
     w.balance += amount;
-    return of(w).pipe(delay(300));
+    return of({ ...w }).pipe(delay(300));
   }
 }

@@ -1,0 +1,12 @@
+.layout-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+}
+
+.content-body {
+  flex: 1;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
