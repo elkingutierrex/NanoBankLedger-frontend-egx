@@ -13,7 +13,9 @@ import { WalletApiService } from './data/services/api/wallet-api.service';
 
 import { AuthRepository } from './data/repositories/auth.repository';
 import { AuthMockService } from './data/services/mock/auth-mock.service';
-// import { AuthApiService } from './data/services/api/auth-api.service'; // TODO para luego cuando se conecte al backend
+
+import { TransactionRepository } from './data/repositories/transaction.repository';
+import { TransactionMockService } from './data/services/mock/transaction-mock.service';
 
 /** Factory para seleccionar qué implementación de WalletRepository usar */
 export function walletRepositoryFactory(http: HttpClient) {
@@ -23,6 +25,11 @@ export function walletRepositoryFactory(http: HttpClient) {
 /** Factory para seleccionar implementación Auth */
 export function authRepositoryFactory(http: HttpClient) {
   return environment.mock ? new AuthMockService() : new AuthMockService(); // Por defecto mock hasta tener la api real
+}
+
+/** Factory para seleccionar implementación Transaction */
+export function transactionRepositoryFactory(http: HttpClient) {
+  return environment.mock ? new TransactionMockService() : new TransactionMockService(); // Temporalmente mock 
 }
 
 export const appConfig: ApplicationConfig = {
@@ -39,6 +46,11 @@ export const appConfig: ApplicationConfig = {
     {
       provide: AuthRepository,
       useFactory: authRepositoryFactory,
+      deps: [HttpClient]
+    },
+    {
+      provide: TransactionRepository,
+      useFactory: transactionRepositoryFactory,
       deps: [HttpClient]
     }
   ]

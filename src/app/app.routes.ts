@@ -9,8 +9,7 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
-    // loadComponent: () => import('./presentation/features/dashboard/dashboard.component').then(m => m.DashboardComponent), // Todavía no existe
-    loadComponent: () => import('./presentation/features/auth/login/login.component').then(m => m.LoginComponent), // Placeholder por ahora
+    loadComponent: () => import('./presentation/features/dashboard/dashboard.component').then(m => m.DashboardComponent),
     canActivate: [authGuard]
   },
   {

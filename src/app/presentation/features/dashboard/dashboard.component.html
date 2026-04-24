@@ -1,0 +1,57 @@
+<div class="dashboard-header">
+  <h2>Gestión de Billeteras y Transacciones</h2>
+  
+  <div class="filters">
+    <mat-form-field appearance="outline" class="filter-input">
+      <mat-label>Filtrar por Categoría</mat-label>
+      <input matInput [(ngModel)]="filterCategory" placeholder="Ej. Comida">
+      <mat-icon matPrefix>search</mat-icon>
+    </mat-form-field>
+  </div>
+</div>
+
+<div class="loading-container" *ngIf="dashboardService.isLoading()">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>
+
+<div class="board-container" *ngIf="!dashboardService.isLoading()" cdkDropListGroup>
+  
+  <mat-card class="wallet-column" *ngFor="let wallet of dashboardService.wallets()">
+    <mat-card-header class="wallet-header">
+      <mat-card-title>{{ wallet.name }}</mat-card-title>
+      <mat-card-subtitle>{{ wallet.currency }}</mat-card-subtitle>
+      <div class="wallet-balance" [class.negative]="wallet.balance < 0">
+        {{ wallet.balance | currency }}
+      </div>
+    </mat-card-header>
+
+    <mat-card-content class="wallet-transactions" 
+          cdkDropList
+          [cdkDropListData]="getFilteredTransactions(wallet.id)"
+          (cdkDropListDropped)="drop($event, wallet.id)">
+          
+      <div class="empty-state" *ngIf="getFilteredTransactions(wallet.id).length === 0">
+        No hay transacciones aquí.
+      </div>
+
+      <div class="transaction-card mat-elevation-z2" 
+           *ngFor="let tx of getFilteredTransactions(wallet.id)" 
+           cdkDrag [cdkDragData]="tx">
+        
+        <!-- Custom placeholder para cuando se arrastra -->
+        <div class="custom-placeholder" *cdkDragPlaceholder></div>
+        
+        <div class="tx-header">
+          <span class="tx-category">{{ tx.category }}</span>
+          <span class="tx-amount" [class.income]="tx.type === 'INCOME'" [class.expense]="tx.type === 'EXPENSE'">
+            {{ tx.type === 'INCOME' ? '+' : '-' }}{{ tx.amount | currency }}
+          </span>
+        </div>
+        <div class="tx-desc">{{ tx.description }}</div>
+        <div class="tx-date">{{ tx.date | date:'shortDate' }}</div>
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+
+</div>
