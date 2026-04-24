@@ -70,4 +70,33 @@ export class DashboardService {
       await this.loadInitialData();
     }
   }
+
+  async createWallet(name: string, currency: string) {
+    this._isLoading.set(true);
+    try {
+      const newWallet = await firstValueFrom(this.walletRepo.createWallet({ name, currency, balance: 0 }));
+      this._wallets.update(wallets => [...wallets, newWallet]);
+      this._transactions.update(map => ({ ...map, [newWallet.id]: [] }));
+    } finally {
+      this._isLoading.set(false);
+    }
+  }
+
+  async createTransaction(tx: Partial<Transaction>) {
+    this._isLoading.set(true);
+    try {
+      const newTx = await firstValueFrom(this.transactionRepo.createTransaction(tx));
+      this._transactions.update(map => ({
+        ...map,
+        [newTx.walletId]: [...(map[newTx.walletId] || []), newTx]
+      }));
+      // Actualizar saldo de la billetera segun ingreso o gasto
+      await firstValueFrom(this.walletRepo.updateWalletBalance(newTx.walletId, newTx.type === 'INCOME' ? newTx.amount : -newTx.amount));
+      
+      const wallets = await firstValueFrom(this.walletRepo.getWallets());
+      this._wallets.set(wallets);
+    } finally {
+      this._isLoading.set(false);
+    }
+  }
 }

@@ -1,5 +1,15 @@
 <div class="dashboard-header">
-  <h2>Gestión de Billeteras y Transacciones</h2>
+  <div>
+    <h2>Gestión de Billeteras y Transacciones</h2>
+    <div class="action-buttons">
+      <button mat-raised-button color="primary" (click)="openCreateWalletDialog()">
+        <mat-icon>add</mat-icon> Nueva Billetera
+      </button>
+      <button mat-raised-button color="accent" (click)="openCreateTransactionDialog()" style="margin-left: 12px;">
+        <mat-icon>compare_arrows</mat-icon> Nueva Transacción
+      </button>
+    </div>
+  </div>
   
   <div class="filters">
     <mat-form-field appearance="outline" class="filter-input">
