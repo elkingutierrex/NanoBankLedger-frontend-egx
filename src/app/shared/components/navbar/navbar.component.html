@@ -1,0 +1,22 @@
+<mat-toolbar color="primary" class="modern-navbar">
+  <div class="nav-brand">
+    <mat-icon>account_balance</mat-icon>
+    <span class="brand-text">NanoBank Ledger - egx</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  <div class="user-actions">
+    <div class="user-greeting">
+      <img
+        src="https://ui-avatars.com/api/?name={{ userProfile()?.name }}&background=random"
+        alt="Avatar"
+        class="avatar-img"
+      />
+      <span>Hola, {{ userProfile()?.name }}</span>
+    </div>
+    <button mat-icon-button (click)="logout()" title="Cerrar Sesión">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>
