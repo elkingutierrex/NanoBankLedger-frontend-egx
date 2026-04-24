@@ -1,0 +1,25 @@
+.dialog-title {
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.dialog-content {
+  padding-top: 24px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.dialog-actions {
+  padding: 16px 24px;
+}
+
+:host ::ng-deep .mat-mdc-form-field-icon-prefix {
+  padding: 0 8px;
+}
