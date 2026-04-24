@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { CdkDragDrop, DragDropModule } from '@angular/cdk/drag-drop';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 // Material
 import { MatCardModule } from '@angular/material/card';
@@ -10,12 +10,14 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatDialog, MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 import { DashboardService } from '../../../core/services/dashboard.service';
 import { Transaction } from '../../../core/models/transaction.model';
 import { Wallet } from '../../../core/models/wallet.model';
 import { NotificationService } from '../../../shared/services/notification.service';
+
 import { CreateWalletDialogComponent } from './components/create-wallet-dialog/create-wallet-dialog.component';
 import { CreateTransactionDialogComponent } from './components/create-transaction-dialog/create-transaction-dialog.component';
 
@@ -34,19 +36,21 @@ import { CreateTransactionDialogComponent } from './components/create-transactio
     MatDialogModule,
     FormsModule,
     CurrencyPipe,
-    DatePipe
+    DatePipe,
+    CreateWalletDialogComponent,
+    CreateTransactionDialogComponent
   ],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent implements OnInit {
   filterCategory = '';
-  
+
   constructor(
     public dashboardService: DashboardService,
     private dialog: MatDialog,
     private notification: NotificationService
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.dashboardService.loadInitialData();
@@ -56,7 +60,7 @@ export class DashboardComponent implements OnInit {
     const dialogRef = this.dialog.open(CreateWalletDialogComponent);
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.dashboardService.createWallet(result.name, result.currency)
+        this.dashboardService.createWallet(result.name, result.initialBalance)
           .then(() => this.notification.toast('Billetera creada', 'success'))
           .catch(() => this.notification.error('Error', 'No se pudo crear la billetera'));
       }
@@ -65,7 +69,7 @@ export class DashboardComponent implements OnInit {
 
   openCreateTransactionDialog() {
     const wallets = this.dashboardService.wallets();
-    if(wallets.length === 0) {
+    if (wallets.length === 0) {
       this.notification.error('Atención', 'Primero debes crear una billetera');
       return;
     }
