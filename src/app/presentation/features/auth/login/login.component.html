@@ -1,47 +1,90 @@
 <div class="login-container">
-  <mat-card class="login-card mat-elevation-z8">
-    <mat-card-header>
-      <div class="header-content">
-        <mat-icon class="logo-icon" color="primary">account_balance</mat-icon>
-        <mat-card-title>NanoBank Ledger</mat-card-title>
-        <mat-card-subtitle>Ingreso al sistema</mat-card-subtitle>
-      </div>
-    </mat-card-header>
+  <mat-card class="login-card">
+    <div class="logo-container">
+      <mat-icon class="brand-icon">account_balance</mat-icon>
+      <h1 class="text-azure">NanoBank Ledger</h1>
+      <p class="subtitle">
+        {{
+          isLoginMode ? 'Gestiona tus finanzas con Azure Blur' : 'Crea tu nueva cuenta en NanoBank'
+        }}
+      </p>
+    </div>
 
     <mat-card-content>
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
-        
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Correo Electrónico</mat-label>
-          <input matInput formControlName="email" placeholder="ejemplo@nanobank.com">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        @if (!isLoginMode) {
+          <mat-form-field appearance="outline">
+            <mat-label>Nombre Completo</mat-label>
+            <mat-icon matPrefix>person</mat-icon>
+            <input matInput type="text" formControlName="name" placeholder="John Doe" />
+            @if (loginForm.get('name')?.hasError('required')) {
+              <mat-error>El nombre es requerido</mat-error>
+            }
+          </mat-form-field>
+        }
+        <mat-form-field appearance="outline">
+          <mat-label>Correo electrónico</mat-label>
           <mat-icon matPrefix>email</mat-icon>
-          <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
-            El correo es obligatorio
-          </mat-error>
-          <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
-            Formato de correo inválido
-          </mat-error>
+          <input matInput type="email" formControlName="email" placeholder="admin@nanobank.com" />
+          @if (loginForm.get('email')?.hasError('required')) {
+            <mat-error>El correo es requerido</mat-error>
+          }
+          @if (loginForm.get('email')?.hasError('email')) {
+            <mat-error>Debe ser un correo válido</mat-error>
+          }
         </mat-form-field>
 
-        <mat-form-field appearance="outline" class="full-width">
+        <mat-form-field appearance="outline">
           <mat-label>Contraseña</mat-label>
-          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
           <mat-icon matPrefix>lock</mat-icon>
-          <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button"
-                  [attr.aria-label]="'Ocultar contraseña'" [attr.aria-pressed]="hidePassword">
-            <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="password"
+            placeholder="Ingresa tu contraseña"
+          />
+          <button
+            type="button"
+            mat-icon-button
+            matSuffix
+            (click)="hidePassword = !hidePassword"
+            [attr.aria-label]="'Ocultar contraseña'"
+          >
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
+          @if (loginForm.get('password')?.hasError('required')) {
+            <mat-error>La contraseña es requerida</mat-error>
+          }
         </mat-form-field>
 
-        <div class="actions">
-          <button mat-raised-button color="primary" type="submit" 
-                  [disabled]="authService.isLoading()"
-                  class="full-width submit-btn">
-            <span *ngIf="!authService.isLoading()">Ingresar</span>
-            <mat-spinner diameter="24" *ngIf="authService.isLoading()"></mat-spinner>
-          </button>
-        </div>
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="submit-btn"
+          [disabled]="loginForm.invalid || authService.isLoading()"
+        >
+          @if (!authService.isLoading()) {
+            <span>{{ isLoginMode ? 'INGRESAR AHORA' : 'CREAR CUENTA' }}</span>
+          }
+          @if (authService.isLoading()) {
+            <mat-spinner diameter="24"></mat-spinner>
+          }
+        </button>
 
+        <div style="text-align: center; margin-top: 16px">
+          <a
+            href="javascript:void(0)"
+            (click)="toggleMode()"
+            style="color: var(--primary-color); text-decoration: none; font-weight: 500"
+          >
+            {{
+              isLoginMode
+                ? '¿No tienes cuenta? Regístrate aquí'
+                : '¿Ya tienes cuenta? Inicia sesión'
+            }}
+          </a>
+        </div>
       </form>
     </mat-card-content>
   </mat-card>
